@@ -1,0 +1,14 @@
+### R files
+
+.Rproj
+.Rproj.user/
+.Rhistory
+.RData
+
+
+### Folders and files
+
+Results_Evol_Cascade/Cascade_12mo.csv
+Data/*
+Temp folder/*
+*.png
