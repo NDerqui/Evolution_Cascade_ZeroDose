@@ -518,8 +518,6 @@ for (cohort in 1:length(year_var_list)) {
                         vars_vaccine = vars_vaccine_list[[cohort]],
                         year_var = year_var_list[cohort],
                         subcohort = cohort_vars[cohort]) %>%
-    group_by(location) %>% mutate(max_year = max(year)) %>% ungroup() %>%
-    filter(!(cohort == 1 & year == max_year)) %>% select(-max_year) %>%
     write.csv(file = paste0("Results_Evol_ZeroDose/Tables/ZeroDose_WHORegions_Evolution", files_list[cohort], ".csv"),
               row.names = FALSE)
   
@@ -527,8 +525,6 @@ for (cohort in 1:length(year_var_list)) {
                          vars_vaccine = vars_vaccine_list[[cohort]],
                          year_var = year_var_list[cohort],
                          subcohort = cohort_vars[cohort]) %>%
-    group_by(location) %>% mutate(max_year = max(year)) %>% ungroup() %>%
-    filter(!(cohort == 1 & year == max_year)) %>% select(-max_year) %>%
     write.csv(file = paste0("Results_Evol_ZeroDose/Tables/ZeroDose_Country_Evolution", files_list[cohort], ".csv"),
               row.names = FALSE)
   
