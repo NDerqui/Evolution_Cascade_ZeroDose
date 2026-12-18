@@ -134,3 +134,52 @@ for (coh in 1:length(cohorts)) {
 }
 
 rm(plot, data_subset, vax, coh)
+
+
+#### Selected countries ####
+
+data_joint <- data_joint %>%
+  filter(country %in% c("Burkina Faso", "Cambodia", "Congo Democratic Republic",
+                        "Cote d'Ivoire", "Ghana", "Jordan", "Kenya", "Lesotho",
+                        "Madagascar", "Mali", "Mozambique", "Nigeria",
+                        "Philippines", "Senegal", "Tanzania"))
+
+vaccines <- sort(unique(data_joint$vaccine))
+
+cohorts <- sort(unique(data_joint$cohort))
+
+for (coh in 1:length(cohorts)) {
+  
+  dir.create(paste0("Results_Coverage/WUENIC_Validation/Selected countries ", cohorts[coh]))
+  
+  for (vax in 1:length(vaccines)) {
+    
+    data_subset <- data_joint[data_joint$vaccine == vaccines[vax] & (data_joint$cohort == cohorts[coh] | is.na(data_joint$cohort)),]
+    
+    plot <- ggplot(data = data_subset,
+                   mapping = aes(x = year, y = proportion,
+                                 color = source, shape = source, group = source)) +
+      geom_point(size = rel(0.9)) + geom_line(linewidth = rel(0.25)) +
+      scale_color_manual(values = c(carto_pal(name = "Vivid")[1],
+                                    carto_pal(name = "Safe")[5],
+                                    carto_pal(name = "Safe")[7],
+                                    carto_pal(name = "Vivid")[5]),
+                         name = "source") +
+      scale_shape_manual(values = c(6, 15, 1, 2), name = "source") +
+      scale_y_continuous(limits = c(0,1), labels = scales::percent) +
+      labs(title = paste0(vaccines[vax]), y = paste0("Coverage (", cohorts[coh], ")")) +
+      theme_bw() +
+      theme(legend.position = "bottom", legend.title = element_blank(),
+            legend.text = element_text(size = rel(0.8)),
+            axis.title.x = element_blank(),  axis.text = element_text(size = rel(0.7)),
+            plot.title = element_text(face = "bold"), strip.text = element_text(size = rel(0.68))) +
+      facet_wrap(. ~ country)
+    
+    ggsave(filename = paste0("Results_Coverage/WUENIC_Validation/Selected countries ", cohorts[coh], "/", vaccines[vax], "_DHS_WUENIC.png"),
+           plot = plot, width = 20, height = 12, dpi = 1200, units = "cm")
+    
+  }
+  
+}
+
+rm(plot, data_subset, vax, coh)
