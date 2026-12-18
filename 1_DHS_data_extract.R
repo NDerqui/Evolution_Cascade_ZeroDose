@@ -58,7 +58,7 @@ folder <- "KR_all"
 
 # Get list of elements
 
-list_dhs <- grep(list.files(paste0("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/DHS/Data/", folder)),
+list_dhs <- grep(list.files(paste0("Data/DHS/", folder)),
                  pattern = "^desktop\\.ini$", value = TRUE, invert = TRUE)
 
 # Get an empty database to start loop
@@ -72,7 +72,7 @@ for (i in 1:length(list_dhs)) {
   
   # Get the data
   
-  unzip(zipfile = paste0("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/DHS/Data/", folder, "/", list_dhs[i]),
+  unzip(zipfile = paste0("Data/DHS/", folder, "/", list_dhs[i]),
         files = paste0(substr(list_dhs[i], 1, 6), "FL.SAV"), exdir = "Temp folder")
   
   x <- read_sav(paste0("Temp folder/", substr(list_dhs[i], 1, 6), "FL.SAV"))
@@ -593,7 +593,7 @@ folder <- "KR_all"
 
 # Get list of elements
 
-list_dhs <- grep(list.files(paste0("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/DHS/Data/", folder)),
+list_dhs <- grep(list.files(paste0("Data/DHS/", folder)),
                  pattern = "^desktop\\.ini$", value = TRUE, invert = TRUE)
 
 # Separate the data extraction into 6 steps
@@ -614,7 +614,7 @@ for (step in 1:8) {
   
   for (i in steps_starters[step]:steps_ends[step]) {
     
-    unzip(zipfile = paste0("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/DHS/Data/", folder, "/", list_dhs[i]),
+    unzip(zipfile = paste0("Data/DHS/", folder, "/", list_dhs[i]),
           files = paste0(substr(list_dhs[i], 1, 6), "FL.SAV"), exdir = "Temp folder")
     
     x <- read_sav(paste0("Temp folder/", substr(list_dhs[i], 1, 6), "FL.SAV"))

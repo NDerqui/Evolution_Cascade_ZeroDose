@@ -24,39 +24,39 @@ library(readxl)
 
 # Get data from WHO
 
-bcg <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/BCG vaccination coverage.xlsx")
+bcg <- read_excel("Data/WUENIC/BCG vaccination coverage.xlsx")
 bcg <- bcg %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY)
 colnames(bcg) <- c("year", "country", "vaccine", "proportion", "source")
 
-dtp <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/DTP vaccination coverage.xlsx")
+dtp <- read_excel("Data/WUENIC/DTP vaccination coverage.xlsx")
 dtp <- dtp %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "DTPCV3" ~ "DTP3",
                              ANTIGEN == "DTPCV1" ~ "DTP1"))
 colnames(dtp) <- c("year", "country", "vaccine", "proportion", "source")
 
-hepB <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/HepB vaccination coverage.xlsx")
+hepB <- read_excel("Data/WUENIC/HepB vaccination coverage.xlsx")
 hepB <- hepB %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "HEPB3" ~ "HepB3",
                              ANTIGEN == "HEPB_BD" ~ "HepB-BD"))
 colnames(hepB) <- c("year", "country", "vaccine", "proportion", "source")
 
-hib3 <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/Hib3 vaccination coverage.xlsx")
+hib3 <- read_excel("Data/WUENIC/Hib3 vaccination coverage.xlsx")
 hib3 <- hib3 %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = "Hib3")
 colnames(hib3) <- c("year", "country", "vaccine", "proportion", "source")
 
-mcv <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/MCV vaccination coverage.xlsx")
+mcv <- read_excel("Data/WUENIC/MCV vaccination coverage.xlsx")
 mcv <- mcv %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "MCV1" ~ "MCV1",
                              ANTIGEN == "MCV2" ~ "MCV2"))
 colnames(mcv) <- c("year", "country", "vaccine", "proportion", "source")
 
-polio <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/Polio vaccination coverage.xlsx")
+polio <- read_excel("Data/WUENIC/Polio vaccination coverage.xlsx")
 polio <- polio %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "POL3" ~ "OPV3",
@@ -64,21 +64,21 @@ polio <- polio %>%
                              ANTIGEN == "IPV2" ~ "IPV2"))
 colnames(polio) <- c("year", "country", "vaccine", "proportion", "source")
 
-pneumo <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/PCV vaccination coverage.xlsx")
+pneumo <- read_excel("Data/WUENIC/PCV vaccination coverage.xlsx")
 pneumo <- pneumo %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "PCV1" ~ "PCV1",
                              ANTIGEN == "PCV3" ~ "PCV3"))
 colnames(pneumo) <- c("year", "country", "vaccine", "proportion", "source")
 
-rota <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/RV vaccination coverage.xlsx")
+rota <- read_excel("Data/WUENIC/RV vaccination coverage.xlsx")
 rota <- rota %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = case_when(ANTIGEN == "ROTA1" ~ "RV1",
                              ANTIGEN == "ROTAC" ~ "RV-FD"))
 colnames(rota) <- c("year", "country", "vaccine", "proportion", "source")
 
-yf <- read_excel("C:/Users/nd1316/OneDrive - Imperial College London/PhD/Projects/Data/WHO-UNICEF/Coverage/YF vaccination coverage.xlsx")
+yf <- read_excel("Data/WUENIC/YF vaccination coverage.xlsx")
 yf <- yf %>%
   select(YEAR, NAME, ANTIGEN, COVERAGE, COVERAGE_CATEGORY) %>%
   mutate(ANTIGEN = "YF")
