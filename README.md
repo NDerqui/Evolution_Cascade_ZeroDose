@@ -28,7 +28,7 @@ Using Demographic and Health Surveys (DHS) from [N] countries ([years]), the cha
 Raw data are **not** included in this repository.
 
 - **DHS**: individual-level data must be requested from the [DHS Program](https://dhsprogram.com/data/new-user-registration.cfm). Place the downloaded children's recode zip files (KR) in `Data/DHS/KR_all/`.
-- **WUENIC**: coverage estimates were downloaded from the [WHO Immunization Data portal](https://immunizationdata.who.int/) on [date]. Place the `.xlsx` files (e.g. `BCG vaccination coverage.xlsx`, `DTP vaccination coverage.xlsx`, …) in `Data/WUENIC/`.
+- **WUENIC**: coverage estimates were downloaded from the [WHO Immunization Data portal](https://immunizationdata.who.int/). Place the `.xlsx` files (e.g. `BCG vaccination coverage.xlsx`, `DTP vaccination coverage.xlsx`, …) in `Data/WUENIC/`.
 
 ## How to run
 
