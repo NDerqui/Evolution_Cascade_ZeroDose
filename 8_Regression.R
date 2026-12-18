@@ -241,6 +241,195 @@ for (outcome in 1:length(outcomes)) {
   
 
 
+# REGRESS COUNTRY --------------------------------------------------------
+  
+
+# On the by country, select only a few ones,
+# and run by year of survey
+
+countries <- c("Burkina Faso", "Cambodia", "Congo Democratic Republic",
+               "Cote d'Ivoire", "Gabon", "Ghana", "India", "Jordan",
+               "Kenya", "Lesotho", "Madagascar", "Mali", "Mozambique",
+               "Nigeria", "Philippines", "Senegal", "Tanzania")
+
+
+#### Loop #### 
+
+for (outcome in 1:length(outcomes)) {
+  
+  
+  print(outcomes[outcome])
+  
+  #### Vars ####
+  
+  risk_factors <- c("geo_urban",
+                    "hh_sex_head", "hh_wealth", "hh_husband_ocu", "hh_occupation",
+                    "mat_age", "mat_education", "mat_marriage", "mat_hc_know", "mat_hc_permit", "mat_hc_money", "mat_hc_distance",
+                    "birth_order", "sex", "health_card")
+  
+  
+  #### Loop vars ####
+  
+  # Vector to store all results
+  
+  results_all <- data.frame()
+  
+  # Loop
+  
+  for (c in 1:length(countries)) {
+    
+    
+    print(countries[c])
+    
+    ## Subset the data for each country
+    
+    data_subset <- analysis_main_12mo[analysis_main_12mo$country == countries[c],]
+    
+    # Get the survey years for that country
+    
+    years <- unique(data_subset$survey_year)
+    
+    # Vector to concatenate results
+    
+    result_country <- data.frame()
+    
+    
+    ## Loop through every year
+    
+    for (year in 1:length(years)) {
+      
+      
+      print(years[year])
+      
+      ## Subset data for every year
+      
+      data_subset_year <- data_subset[data_subset$survey_year == years[year],]
+      
+      # Vector to concatenate results
+      
+      result_year <- data.frame()
+      
+      
+      ## Loop through every variable
+      
+      for (var in 1:length(risk_factors)) {
+        
+        levels <- levels(data_subset_year[[risk_factors[var]]])
+        
+        ### Checkpoint: only further analyses if +1level
+        
+        if (length(levels) > 1) {
+          
+          ## Contingency table
+          
+          table <- table(data_subset_year[[risk_factors[var]]], data_subset_year[[outcomes[outcome]]])
+          
+          ### Checkpoint: only further analyses if risk factor in country
+          
+          if (dim(table)[2] > 1) {
+            
+            if (sum(table[, 1]) > length(levels) & sum(table[, 2]) > length(levels)) {
+              
+              
+              ## Univariable analyses
+            
+              # Logit
+              
+              logit <- glm(formula = as.factor(data_subset_year[[outcomes[outcome]]]) ~ as.factor(data_subset_year[[risk_factors[var]]]), data = data_subset_year,
+                           family = "binomial")
+              
+              # Extract data
+              
+              display <- as.data.frame(logit[["xlevels"]])
+              coefs <- exp(cbind(OR = coef(logit), confint(logit)))
+              
+              # Put together
+              
+              summary <- matrix(nrow = nrow(display),
+                                ncol = 4, data = NA)
+              
+              summary[, 1] <- display[, 1]
+              summary[1,2] <- 1
+              
+              for (i in 2:nrow(display)) {
+                
+                summary[i, 2] <- coefs[i, 1]
+                summary[i, 3] <- coefs[i, 2]
+                summary[i, 4] <- coefs[i, 3]
+                
+              }
+              
+              summary <- as.data.frame(summary)
+              names(summary)[1] <- "level_labels"
+              
+              
+              ## Put all results together
+              
+              # cbind
+              
+              result <- cbind(rep(risk_factors[var], times = length(levels)),
+                              levels = c(1:length(levels)), level_labels = levels,
+                              table)
+              result <- as.data.frame(result)
+              
+              result <- left_join(result, summary)
+              
+              # Format as df and colnames
+              
+              colnames(result) <- c("characteristic", "levels", "level_labels",
+                                    "number_Vax", "number_ZeroDose",
+                                    "OR", "2.5%", "97.5%")
+              
+              
+              ## Add to previous results
+              
+              result_year <- rbind(result_year, result)
+            } 
+            
+          }
+        }
+        
+        ## All parenthesis above are checkpoints for enough levels
+        ## If not enough levels, simply not add the vars
+      }
+      
+      ## Add the year to all results added
+      
+      result_year <- result_year %>%
+        mutate(year = years[year])
+      
+      ## Add to all results of that country
+      
+      result_country <- rbind(result_country, result_year)
+    }
+    
+    
+    ## Add the country
+    
+    result_country <- result_country %>%
+      mutate(country = countries[c])
+    
+    ## Add to all results
+    
+    results_all <- rbind(results_all, result_country)
+  }
+  
+  ## Save
+  
+  write.csv(results_all,
+            file = paste0("Results_Regress/Tables/Country_", files[outcome], "_regression.csv"),
+            row.names = FALSE)
+  
+  ## Clean
+  
+  rm(data_subset, data_subset_year,
+     outcome, year, c, var, i,
+     levels, table, logit, display, coefs,
+     summary, result, result_year, result_country)
+  
+}
+
+
 # PLOTS -------------------------------------------------------------------
 
 
@@ -391,3 +580,114 @@ for (k in 1:length(folders)) {
   
 }  
 
+
+#### By country ####
+
+## Read all the folders' results
+
+files <- c("dtp1_zd", "vax4_zd")
+
+folders <- c("DTP-Zero-dose", "Combi4-Zero-dose")
+
+for (k in 1:length(folders)) {
+  
+  
+  # For each zero-dose definition
+  
+  results_all <- read.csv(file = paste0("Results_Regress/Tables/Country_", files[k], "_regression.csv")) %>%
+    filter(year >= 2000)
+  
+  dir.create(paste0("Results_Regress/", folders[k], "/Country_detail"))
+  
+  
+  ## Rename cols
+  
+  colnames(results_all) <- c("characteristic", "levels", "level_labels",
+                             "number_Vax", "number_ZeroDose", "OR", "ciLow", "ciUpp", "year", "country")
+  ## Vars
+  
+  risk_factors <- c("geo_urban",
+                    "hh_sex_head", "hh_wealth", "hh_husband_ocu", "hh_occupation",
+                    "mat_age", "mat_education", "mat_marriage", "mat_hc_know", "mat_hc_permit", "mat_hc_money", "mat_hc_distance",
+                    "birth_order", "sex", "health_card")
+  
+  risk_ids <- c("Urban vs Rural",
+                "HH head", "HH wealth quintile", "HH husband occupation", "HH head occupation",
+                "Mother's age", "Mother's formal education", "Mother's marital status",
+                "Mother's HC knowledge", "Mother's HC permission", "Mother's HC money", "Mother's HC distance",
+                "Birth order", "Sex at birth", "Health card")
+  
+  risk_levels <- list(c("1", "2"),
+                      c("1", "2"), c("1", "2", "3", "4", "5"),
+                      c("1", "2", "3", "4", "5"), c("1", "2", "3", "4", "5"),
+                      c("1", "2", "3", "4", "5", "6", "7"),
+                      c("1", "2", "3", "4"), c("1", "2", "3"),
+                      c("1", "2", "3"),  c("1", "2", "3"), c("1", "2", "3"), c("1", "2", "3"),
+                      c("1", "2", "3", "4", "5"), c("1", "2"),
+                      c("1", "2", "3"))
+  
+  risk_names <- list(c("Urban (ref)", "Rural"),
+                     c("Male (ref)", "Female"), c("Poorest (ref)", "Poorer", "Middle", "Richer", "Richest"),
+                     c("NoWork (ref)", "Professional/Managerial/Clerical/Sales", "Agricultural", "Household/Services", "ManualWork"),
+                     c("NoWork (ref)", "Professional/Managerial/Clerical/Sales", "Agricultural", "Household/Services", "ManualWork"),
+                     c("15-19 (ref)", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49"),
+                     c("None (ref)", "Primary", "Secondary", "Higher"),
+                     c("NotMarried (ref)", "Married/LivingTogether", "Widow/Divorced/NotLivingTogether"),
+                     c("NoProblem (ref)", "BigProblem", "NotBigProblem"),
+                     c("NoProblem (ref)", "BigProblem", "NotBigProblem"),
+                     c("NoProblem (ref)", "BigProblem", "NotBigProblem"),
+                     c("NoProblem (ref)", "BigProblem", "NotBigProblem"),
+                     c("1 (ref)", "2", "3", "4", "5"), c("Male (ref)", "Female"),
+                     c("No (ref)", "Yes-Seen", "Yes-NotSeen"))
+  
+  
+  ## Loop over the countries
+  
+  for (p in 1:length(risk_factors)) {
+    
+    # Subset to that risk factors and get last two surveys of each country
+    
+    data_subset <- results_all %>% filter(characteristic == risk_factors[p])
+    
+    data_subset <- data_subset %>%
+      group_by(country) %>%
+      filter(year %in% sort(unique(year), decreasing = TRUE)[1:2]) %>%
+      ungroup() %>%
+      mutate(or_value = case_when(OR == 1 ~ 0, OR != 1 ~ 1))
+    
+    # Plot
+    
+    plot <- ggplot(data = filter(data_subset),
+           aes(x = year, y = OR, group = as.factor(levels), color = as.factor(levels))) +
+      geom_vline(mapping = aes(xintercept = 2020), color = "firebrick", linetype = "dashed") +
+      geom_line() +
+      geom_hline(mapping = aes(yintercept = 1), color = carto_pal(name = "Safe")[10]) +
+      geom_point(aes(shape = as.factor(levels), size = as.factor(or_value))) +
+      geom_errorbar(data = filter(data_subset, OR != 1), aes(ymin = ciLow, ymax = ciUpp), width = 0.3) +
+      scale_size_manual(breaks = c(0, 1), values = c(0.1, 1.3)) +
+      scale_color_manual(breaks = risk_levels[[p]], labels = risk_names[[p]], name = "Levels",
+                         values = carto_pal(name = "Safe")[c(10, 2, 3, 8, 4, 7, 1, 11, 5)]) +
+      scale_shape_manual(breaks = risk_levels[[p]], labels = risk_names[[p]],
+                         values = c(15:17, 3, 0:2, 4,11),  name = "Levels") +
+      coord_cartesian(ylim = c(0, 5)) +
+      labs(title = paste0(risk_ids[p]), x = "Survey year", y = "Odds Ratio for being zero-dose") +
+      theme_bw() +
+      theme(plot.title = element_text(face = "bold"), axis.text.x = element_text(angle = 25),
+            legend.title = element_blank(), legend.position = "bottom") +
+      facet_wrap(. ~ country) + guides(size = "none")
+    
+    ## Save
+    
+    png(filename = paste0("Results_Regress/", folders[k], "/Country_detail/", risk_ids[p], ".png"),
+        height = 7, width = 10, units = "in", res = 1200)
+    
+    print(plot)
+    
+    dev.off()
+    
+    ## Clean
+    
+    rm(p, plot)
+     
+  }
+}  
