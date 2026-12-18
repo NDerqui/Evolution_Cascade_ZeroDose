@@ -146,7 +146,7 @@ cascade_tables <- function(data, subcohort, subcohort_year) {
 
     } else {
       
-      prportion <- low <- upp <- NA
+      proportion <- low <- upp <- NA
       
     } 
     
@@ -308,7 +308,7 @@ for (step in 1:3) {
       scale_fill_manual(breaks = vars_vax, values = vars_colors) +
       scale_y_continuous(label = scales::percent_format(scale = 100 / n_id)) +
       scale_x_discrete(breaks = vars_x, labels = vars_x_lab) +
-      labs(y = "Proprotion of children receiving each vaccine on each step",
+      labs(y = "Proportion of children receiving each vaccine on each step",
            title = paste0(years[y])) +
       theme_bw() +
       theme(legend.position = "bottom", legend.title = element_blank(),

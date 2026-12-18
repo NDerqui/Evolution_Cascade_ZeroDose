@@ -154,7 +154,7 @@ plot_1b <- ggplot(filter(plot_1_data, dtp1_received == "Unvaccinated children, n
   scale_color_manual(breaks = c("clear", "normal"),
                      values = c("white", "black")) +
   scale_fill_carto_c(palette = "Geyser", direction = -1, limits = c(0, 1),
-                     name = "Propotion of children \nreceiving other vaccines", labels = scales::percent) +
+                     name = "Proportion of children \nreceiving other vaccines", labels = scales::percent) +
   guides(color = "none",
          x =  guide_axis(angle = 45)) +
   theme_bw() +
@@ -220,7 +220,7 @@ plot_2b <- ggplot(filter(plot_2_data, dtp1_received == "Not received DTP1" &
   scale_color_manual(breaks = c("clear", "normal"),
                      values = c("white", "black")) +
   scale_fill_carto_c(palette = "Geyser", direction = -1, limits = c(0, 1),
-                     name = "Propotion of children \nreceiving other vaccines", labels = scales::percent) +
+                     name = "Proportion of children \nreceiving other vaccines", labels = scales::percent) +
   guides(color = "none",
          x =  guide_axis(angle = 45)) +
   theme_bw() +
@@ -368,7 +368,7 @@ plot_1b <- ggplot(filter(plot_1_data, dtp1_received == "Unvaccinated children, n
   scale_color_manual(breaks = c("clear", "normal"),
                      values = c("white", "black")) +
   scale_fill_carto_c(palette = "Geyser", direction = -1, limits = c(0, 1),
-                     name = "Propotion of children \nreceiving other vaccines", labels = scales::percent) +
+                     name = "Proportion of children \nreceiving other vaccines", labels = scales::percent) +
   guides(color = "none",
          x =  guide_axis(angle = 45)) +
   theme_bw() +
@@ -434,7 +434,7 @@ plot_2b <- ggplot(filter(plot_2_data, dtp1_received == "Not received DTP1" &
   scale_color_manual(breaks = c("clear", "normal"),
                      values = c("white", "black")) +
   scale_fill_carto_c(palette = "Geyser", direction = -1, limits = c(0, 1),
-                     name = "Propotion of children \nreceiving other vaccines", labels = scales::percent) +
+                     name = "Proportion of children \nreceiving other vaccines", labels = scales::percent) +
   guides(color = "none",
          x =  guide_axis(angle = 45)) +
   theme_bw() +

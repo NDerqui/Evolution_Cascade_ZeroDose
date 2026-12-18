@@ -143,7 +143,7 @@ cascade_tables <- function(data, subcohort, subcohort_year) {
 
     } else {
       
-      prportion <- low <- upp <- NA
+      proportion <- low <- upp <- NA
       
     } 
     
@@ -327,7 +327,7 @@ for (c in 1:length(countries)) {
       scale_y_continuous(limits = c(0, n_id), breaks = seq(0, n_id, by = n_id / 4),
                          labels = scales::label_percent(scale = 100 / n_id)) +
       scale_x_discrete(breaks = vars_x, labels = vars_x_lab) +
-      labs(y = "Proprotion of children receiving each vaccine on each step",
+      labs(y = "Proportion of children receiving each vaccine on each step",
            title = paste0(countries[c], " - ", years[y])) +
       theme_bw() +
       theme(legend.position = "bottom", legend.title = element_blank(),
@@ -375,7 +375,7 @@ for (i in 1:2) {
     scale_y_continuous(limits = c(0, n_id), breaks = seq(0, n_id, by = n_id / 4),
                        labels = scales::label_percent(scale = 100 / n_id)) +
     scale_x_discrete(breaks = vars_x, labels = vars_x_lab) +
-    labs(y = "Proprotion of children receiving each vaccine on each step",
+    labs(y = "Proportion of children receiving each vaccine on each step",
          title = paste0(pos_covid_labels[i])) +
     theme_bw() +
     theme(legend.position = "bottom", legend.title = element_blank(),
