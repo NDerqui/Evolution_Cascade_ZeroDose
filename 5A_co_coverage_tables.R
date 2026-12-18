@@ -88,7 +88,7 @@ for (c in 1:length(countries)) {
   
   # Get number of survey year for that country
   
-  years <- sort(unique(data_subset_country$int_year))
+  years <- sort(unique(data_subset_country$survey_year))
   
   # Vector for results
   
@@ -100,7 +100,7 @@ for (c in 1:length(countries)) {
     
     # Subset the data to that year survey
     
-    data_subset_year <- data_subset_country[data_subset_country$int_year == years[y],]
+    data_subset_year <- data_subset_country[data_subset_country$survey_year == years[y],]
     
     # Get the number of children with DTP data
     
