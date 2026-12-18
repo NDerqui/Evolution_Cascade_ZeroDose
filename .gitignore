@@ -9,6 +9,8 @@
 ### Folders and files
 
 Results_Evol_Cascade/Cascade_12mo.csv
+Results_Evol_Cascade/Cascade_12mo_ByCountry.csv
 Data/*
 Temp folder/*
 *.png
+.positai
